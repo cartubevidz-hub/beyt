@@ -1,0 +1,153 @@
+@media (max-width: 760px) {
+  .beyt-search-first .clarity-home-hero {
+    min-height: 0;
+    margin: 10px 0 0;
+    padding: 17px 13px 12px;
+    overflow: visible;
+    align-items: flex-start;
+    border-radius: 0;
+    color: #23443d;
+    background: transparent;
+  }
+
+  .beyt-search-first .clarity-home-hero::before {
+    display: none;
+  }
+
+  .beyt-search-first .clarity-home-hero > div {
+    width: 100%;
+    max-width: none;
+    animation: beytHeroArrive .55s cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .beyt-search-first .clarity-home-hero .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #86634f;
+    font-size: 9px;
+    letter-spacing: .13em;
+  }
+
+  .beyt-search-first .clarity-home-hero .eyebrow::before {
+    width: 17px;
+    height: 1px;
+    flex: 0 0 auto;
+    background: #c47f68;
+    content: '';
+  }
+
+  .beyt-search-first .clarity-home-hero h1 {
+    max-width: 355px;
+    margin: 8px 0 6px;
+    color: #23443d;
+    font-size: clamp(31px, 8.3vw, 36px);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+  }
+
+  .beyt-search-first .clarity-home-hero p {
+    max-width: 325px;
+    margin: 0;
+    color: #5d7065;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .beyt-search-first .clarity-search-panel {
+    margin-top: 4px;
+    padding: 9px;
+    border-color: #ded9cc;
+    border-radius: 11px;
+    box-shadow: 0 8px 24px rgba(35,52,44,.09);
+  }
+
+  .beyt-search-first .clarity-intent-row {
+    margin: 0 1px 8px;
+  }
+
+  .beyt-search-first .clarity-intent-tabs button {
+    min-width: 70px;
+    height: 31px;
+  }
+
+  .beyt-search-first .clarity-location-row {
+    min-height: 49px;
+    gap: 7px;
+    padding-left: 10px;
+    border-radius: 12px;
+  }
+
+  .beyt-search-first .clarity-location-row:focus-within {
+    border-color: #789488;
+    box-shadow: 0 0 0 3px rgba(41,73,62,.1);
+  }
+
+  .beyt-search-first .clarity-location-row input {
+    font-size: 11px;
+  }
+
+  .beyt-search-first .clarity-search-submit {
+    min-height: 37px;
+    gap: 4px;
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .beyt-search-first .clarity-search-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  .beyt-search-first .clarity-quick-filter,
+  .beyt-search-first .clarity-search-filters .clarity-filter-toggle {
+    min-height: 42px;
+    border-radius: 8px;
+  }
+
+  .beyt-search-first .clarity-quick-filter {
+    padding-left: 9px;
+  }
+
+  .beyt-search-first .clarity-quick-filter--date {
+    padding: 6px 7px 6px 9px;
+  }
+
+  .beyt-search-first .clarity-search-filters .clarity-filter-toggle {
+    gap: 4px;
+    padding: 0 6px;
+    font-size: 8px;
+  }
+
+  .beyt-search-first .clarity-quick-filter select:focus-visible,
+  .beyt-search-first .clarity-quick-filter input:focus-visible,
+  .beyt-search-first .clarity-intent-tabs button:focus-visible,
+  .beyt-search-first .clarity-filter-toggle:focus-visible,
+  .beyt-search-first .clarity-search-submit:focus-visible {
+    outline: 2px solid #54756a;
+    outline-offset: 2px;
+  }
+
+  .beyt-search-first .clarity-results {
+    padding-top: 23px;
+  }
+
+  .beyt-search-first .clarity-results h2 {
+    max-width: 330px;
+    margin: 6px 0 5px;
+    font-size: 24px;
+    line-height: 1.08;
+  }
+
+  .beyt-search-first .clarity-results p {
+    max-width: 340px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beyt-search-first .clarity-home-hero > div {
+    animation: none;
+  }
+}

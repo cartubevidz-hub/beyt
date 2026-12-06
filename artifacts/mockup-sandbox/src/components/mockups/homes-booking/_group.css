@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.homes-current {
+  --ink: #23443d;
+  --sand: #f7f5ee;
+  --clay: #c47f68;
+  --line: #e4dfd3;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Manrope', sans-serif;
+  min-height: 100dvh;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--app-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.homes-current *,
+.homes-current *::before,
+.homes-current *::after { box-sizing: border-box; }
+.homes-current button,
+.homes-current input,
+.homes-current select,
+.homes-current a { -webkit-tap-highlight-color: transparent; }
+.homes-current button { cursor: pointer; }
+.homes-current .serif { font-family: var(--app-font-serif); letter-spacing: -.045em; }
+.homes-current .site-header { height: 78px; border-bottom: 1px solid rgba(35,68,61,.12); background: rgba(247,245,238,.94); backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 30; }
+.homes-current .header-inner { max-width: 1240px; padding: 0 34px; margin: auto; height: 100%; display: flex; align-items: center; }
+.homes-current .brand { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; font-family: Georgia,serif; font-size: 25px; font-weight: 600; letter-spacing: -.075em; line-height: 1; }
+.homes-current .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 2px; }
+.homes-current .page-wrap { max-width: 1240px; margin: auto; padding: 0 34px; }
+.homes-current .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 700; color: #9a705e; }
+.homes-current .hero { padding: 64px 0 28px; display: grid; grid-template-columns: 1fr 360px; gap: 38px; align-items: end; }
+.homes-current .hero h1 { font-size: clamp(44px,6vw,76px); line-height: .99; max-width: 720px; margin: 15px 0 17px; font-weight: 600; }
+.homes-current .hero p { color: #687b74; font-size: 15px; line-height: 1.7; max-width: 590px; margin: 0; }
+.homes-current .hero-note { border-left: 1px solid #d8c9b6; padding: 6px 0 6px 18px; color: #62756e; font-size: 12px; line-height: 1.7; }
+.homes-current .hero-note strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 4px; }
+.homes-current .search-panel { background: #fffefa; border: 1px solid var(--line); border-radius: 15px; padding: 15px; box-shadow: 0 16px 48px rgba(42,56,47,.06); }
+.homes-current .search-row { display: grid; grid-template-columns: 1.6fr repeat(3,1fr) auto; gap: 10px; align-items: end; }
+.homes-current .field-label { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #88948d; font-weight: 700; margin: 0 0 7px 2px; }
+.homes-current .control { width: 100%; border: 1px solid #e6e2d9; background: #fffefa; height: 45px; border-radius: 8px; padding: 0 12px; color: var(--ink); outline: none; font: 500 13px var(--app-font-sans); }
+.homes-current .control:focus { border-color: #729287; box-shadow: 0 0 0 3px rgba(35,68,61,.08); }
+.homes-current .search-button { border: 0; min-height: 45px; padding: 0 20px; border-radius: 8px; color: #f8f5ec; background: var(--ink); font: 700 13px var(--app-font-sans); transition: transform .2s,background .2s; }
+.homes-current .search-button:hover { background: #315950; transform: translateY(-1px); }
+.homes-current .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.homes-current .filter-chip { display: inline-flex; gap: 7px; align-items: center; padding: 8px 11px; border: 1px solid #e6e2d9; border-radius: 99px; color: #52675f; background: #fffefa; font-size: 11px; font-weight: 600; }
+.homes-current .filter-chip input { accent-color: var(--ink); }
+.homes-current .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 43px 0 18px; }
+.homes-current .section-head h2 { margin: 7px 0 0; font-size: 28px; font-weight: 600; }
+.homes-current .results-meta { color: #77867f; font-size: 12px; }
+.homes-current .listing-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.homes-current .property-card { background: #fffefa; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; transition: transform .25s,box-shadow .25s; }
+.homes-current .property-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(42,56,47,.1); }
+.homes-current .card-image-wrap { height: 225px; position: relative; overflow: hidden; background: #e7e3d8; }
+.homes-current .card-image { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s; }
+.homes-current .property-card:hover .card-image { transform: scale(1.035); }
+.homes-current .sample-pill { position: absolute; top: 13px; left: 13px; background: rgba(250,248,240,.95); color: #53665e; font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 7px 9px; border-radius: 99px; }
+.homes-current .heart-button { position: absolute; top: 11px; right: 12px; width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%; border: 0; background: rgba(250,248,240,.95); color: #31534b; transition: transform .2s; }
+.homes-current .heart-button:hover { transform: scale(1.08); }
+.homes-current .card-body { padding: 17px 18px 18px; }
+.homes-current .card-location { color: #89938a; font-size: 11px; font-weight: 600; }
+.homes-current .card-title-row { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-top: 5px; }
+.homes-current .card-title-row h3 { font-size: 17px; letter-spacing: -.03em; margin: 0; font-weight: 700; }
+.homes-current .verified-label { white-space: nowrap; color: #4a7769; font-size: 10px; font-weight: 700; display: flex; gap: 4px; align-items: center; }
+.homes-current .card-specs { display: flex; gap: 12px; padding: 12px 0; color: #74837b; font-size: 11px; border-bottom: 1px solid #eeeae1; }
+.homes-current .cost-row { display: flex; justify-content: space-between; align-items: end; padding-top: 12px; }
+.homes-current .cost-row strong { font-size: 19px; letter-spacing: -.04em; }
+.homes-current .cost-row span { font-size: 10px; color: #89938a; }
+.homes-current .cost-caption { color: #7d8980; font-size: 10px; margin-top: 2px; }
+.homes-current .subtle-link { color: var(--ink); font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.homes-current .empty-state { padding: 70px 20px; text-align: center; border: 1px dashed #d6d3c9; border-radius: 14px; color: #68786f; }
+.homes-current .empty-state h2 { color: var(--ink); margin: 12px 0 7px; }
+.homes-current .secondary-button { border: 1px solid #d9ded4; background: transparent; color: var(--ink); padding: 0 16px; min-height: 43px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+@media(max-width:850px) {
+  .homes-current .header-inner,.homes-current .page-wrap { padding-left: 22px; padding-right: 22px; }
+  .homes-current .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 46px; }
+  .homes-current .hero-note { max-width: 520px; }
+  .homes-current .search-row { grid-template-columns: repeat(2,1fr); }
+  .homes-current .search-button { grid-column: span 2; }
+  .homes-current .listing-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+}
+@media(max-width:600px) {
+  .homes-current .site-header { height: 66px; }
+  .homes-current .header-inner,.homes-current .page-wrap { padding-left: 17px; padding-right: 17px; }
+  .homes-current .brand { font-size: 24px; }
+  .homes-current .hero { padding-top: 36px; }
+  .homes-current .hero h1 { font-size: 47px; }
+  .homes-current .hero p { font-size: 13px; }
+  .homes-current .search-panel { padding: 11px; }
+  .homes-current .search-row { gap: 8px; }
+  .homes-current .control { height: 43px; font-size: 12px; }
+  .homes-current .search-row>div:first-child { grid-column: span 2; }
+  .homes-current .filter-row { gap: 6px; }
+  .homes-current .filter-chip { padding: 7px 9px; font-size: 10px; }
+  .homes-current .section-head { margin-top: 32px; align-items: start; flex-direction: column; gap: 6px; }
+  .homes-current .section-head h2 { font-size: 24px; }
+  .homes-current .listing-grid { grid-template-columns: 1fr; gap: 13px; }
+  .homes-current .card-image-wrap { height: 225px; }
+}

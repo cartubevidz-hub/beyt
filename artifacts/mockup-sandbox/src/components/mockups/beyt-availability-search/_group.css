@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.beyt-availability-preview {
+  min-height: 100dvh;
+  padding: 22px;
+  background: #f7f5ee;
+}
+.beyt-availability-preview .page-wrap {
+  width: 100%;
+  padding: 0;
+}
+.beyt-availability-preview .clarity-search-panel { margin-top: 0; }
+.beyt-availability-preview .clarity-search-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.beyt-availability-preview.has-availability .clarity-search-filters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.beyt-availability-preview .clarity-quick-filter--date {
+  padding: 6px 9px 6px 12px;
+}
+.beyt-availability-preview .clarity-quick-filter--date > label {
+  color: #818d85;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.beyt-availability-preview .clarity-date-input-wrap {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #718078;
+}
+.beyt-availability-preview .clarity-date-input-wrap > svg { flex: 0 0 auto; }
+.beyt-availability-preview .clarity-date-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #40584e;
+  font: 600 10px 'DM Sans', sans-serif;
+}
+.beyt-availability-preview .clarity-date-input-wrap input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .62; }
+.beyt-availability-preview .clarity-date-input-wrap button {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f0eee7;
+  color: #61736a;
+}
+.beyt-availability-preview .clarity-date-input-wrap button:hover { background: #e6e3d9; }
+.beyt-availability-preview .availability-preview-note {
+  min-height: 38px;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-left: 2px solid #c47f68;
+  background: #f1eee4;
+  color: #6c7a72;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.beyt-availability-preview .clarity-quick-filter input:focus-visible,
+.beyt-availability-preview .clarity-quick-filter button:focus-visible {
+  outline: 2px solid #54756a;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .beyt-availability-preview { padding: 12px; }
+  .beyt-availability-preview .clarity-search-filters,
+  .beyt-availability-preview.has-availability .clarity-search-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .beyt-availability-preview .clarity-quick-filter--date { padding: 6px 8px 6px 10px; }
+  .beyt-availability-preview .clarity-search-filters .clarity-filter-toggle {
+    grid-column: auto;
+    grid-row: auto;
+    flex-direction: row;
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .beyt-availability-preview .clarity-search-filters .clarity-filter-toggle > svg:last-child { display: block; }
+  .beyt-availability-preview .clarity-search-filters .clarity-filter-toggle .clarity-filter-count { position: static; margin: 0; }
+}

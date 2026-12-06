@@ -1,0 +1,164 @@
+/*
+ * CompactPhoto keeps the extracted desktop composition intact while giving
+ * this direction a bright, white canvas and a confident Beyt-green masthead.
+ */
+.compact-photo-shell {
+  background: #fff;
+  color: #23443d;
+}
+
+.compact-photo-shell .site-header {
+  border-bottom: 2px solid #c47f68;
+  background: rgba(41, 73, 62, .98);
+}
+
+.compact-photo-shell .brand {
+  color: #fffaf0;
+}
+
+.compact-photo-shell .header-nav-link {
+  padding: 7px 9px;
+  border-radius: 999px;
+  color: rgba(255, 250, 240, .9);
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.compact-photo-shell .header-nav-link[aria-current="page"] {
+  background: #f4eee2;
+  color: #29493e;
+}
+
+.compact-photo-shell .header-telegram-link {
+  border: 1px solid rgba(255, 250, 240, .38);
+}
+
+.compact-photo-shell .header-nav-link:hover {
+  background: rgba(255, 250, 240, .16);
+  color: #fffaf0;
+}
+
+.compact-photo-shell .header-nav-link[aria-current="page"]:hover {
+  background: #fffaf0;
+  color: #23443d;
+}
+
+.compact-photo-shell .header-nav-link:focus-visible,
+.compact-photo-shell .brand:focus-visible,
+.compact-photo-shell .clarity-intent-tabs button:focus-visible,
+.compact-photo-shell .clarity-search-submit:focus-visible,
+.compact-photo-shell .clarity-filter-toggle:focus-visible,
+.compact-photo-shell .clarity-quick-filter select:focus-visible,
+.compact-photo-shell .clarity-date-input-wrap input:focus-visible {
+  outline: 2px solid #c47f68;
+  outline-offset: 3px;
+}
+
+.compact-photo-shell .clarity-search-panel {
+  border-color: rgba(35, 68, 61, .18);
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(35, 68, 61, .12), 0 2px 7px rgba(35, 68, 61, .05);
+}
+
+.compact-photo-shell .clarity-intent-tabs {
+  background: #f3f1e9;
+}
+
+.compact-photo-shell .clarity-intent-tabs button {
+  color: #52685e;
+}
+
+.compact-photo-shell .clarity-intent-tabs button.is-active,
+.compact-photo-shell .clarity-search-submit,
+.compact-photo-shell .clarity-filter-toggle {
+  background: #29493e;
+  color: #fffaf0;
+}
+
+.compact-photo-shell .clarity-intent-tabs button.is-active:hover,
+.compact-photo-shell .clarity-search-submit:hover,
+.compact-photo-shell .clarity-filter-toggle:hover {
+  background: #3c6253;
+}
+
+.compact-photo-shell .clarity-location-row {
+  border-color: #d9e2dc;
+  background: #fff;
+}
+
+.compact-photo-shell .clarity-location-row:focus-within {
+  border-color: #789487;
+  box-shadow: 0 0 0 3px rgba(41, 73, 62, .11);
+}
+
+.compact-photo-shell .clarity-quick-filter {
+  border-color: #e2e8e2;
+  background: #fffefa;
+}
+
+.compact-photo-shell .clarity-quick-filter:focus-within {
+  border-color: #789487;
+  box-shadow: 0 0 0 2px rgba(41, 73, 62, .1);
+}
+
+.compact-photo-shell .clarity-quick-filter > span:first-child {
+  color: #64796e;
+}
+
+.compact-photo-shell .clarity-quick-filter select,
+.compact-photo-shell .clarity-date-input-wrap input {
+  color: #29493e;
+}
+
+.compact-photo-shell .clarity-buyer-guidance {
+  border-left-color: #c47f68;
+  background: #f7f5ee;
+  color: #52685e;
+}
+
+.compact-photo-shell .clarity-results .eyebrow {
+  color: #9a604d;
+}
+
+.compact-photo-shell .clarity-results p {
+  color: #62766b;
+}
+
+@media (max-width: 760px) {
+  .compact-photo-shell .clarity-home-hero {
+    min-height: 184px;
+    margin-top: 12px;
+    padding: 20px 18px 22px;
+    align-items: center;
+    background-position: 59% 57%;
+  }
+
+  .compact-photo-shell .clarity-home-hero::before {
+    background:
+      linear-gradient(90deg, rgba(25, 48, 41, .87), rgba(32, 53, 45, .48)),
+      linear-gradient(0deg, rgba(25, 43, 36, .48), transparent 68%);
+  }
+
+  .compact-photo-shell .clarity-home-hero h1 {
+    max-width: 320px;
+    margin: 8px 0 7px;
+    font-size: clamp(34px, 9vw, 38px);
+    line-height: 1;
+  }
+
+  .compact-photo-shell .clarity-home-hero p {
+    max-width: 300px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .compact-photo-shell .clarity-search-panel {
+    margin-top: -13px;
+    padding: 8px;
+  }
+
+  .compact-photo-shell .clarity-results {
+    margin-top: 20px;
+    padding: 18px 2px 0;
+    border-top: 1px solid #e5e9e3;
+  }
+}

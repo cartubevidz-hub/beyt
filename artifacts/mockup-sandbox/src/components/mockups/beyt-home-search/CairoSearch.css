@@ -1,0 +1,92 @@
+.beyt-home-redesign .clarity-home-hero {
+  position: relative;
+  min-height: 438px;
+  margin: 22px 0 0;
+  padding: 58px clamp(24px, 5.5vw, 76px) 64px;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  color: #fbf6e9;
+  background: #30483d url('/__mockup/images/cairo-rooftop-hero.png') center 53% / cover no-repeat;
+  isolation: isolate;
+}
+.beyt-home-redesign .clarity-home-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background: linear-gradient(90deg, rgba(25,48,41,.91) 0%, rgba(32,53,45,.75) 39%, rgba(37,52,43,.17) 100%),
+    linear-gradient(0deg, rgba(25,43,36,.44), transparent 48%);
+}
+.beyt-home-redesign .clarity-home-hero > div { max-width: 660px; animation: cairoSearchArrive .75s cubic-bezier(.2,.75,.25,1) both; }
+.beyt-home-redesign .clarity-home-hero .eyebrow { color: #e1b59a; }
+.beyt-home-redesign .clarity-home-hero h1 {
+  max-width: 650px;
+  margin: 15px 0 14px;
+  color: #fff8ea;
+  font: 500 clamp(45px, 6.1vw, 76px)/.99 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.055em;
+}
+.beyt-home-redesign .clarity-home-hero p { max-width: 480px; color: rgba(250,246,235,.83); font-size: 14px; line-height: 1.7; }
+.beyt-home-redesign .clarity-search-panel { margin-top: -31px; padding: 13px; border-color: rgba(43,68,57,.15); box-shadow: 0 18px 44px rgba(35,52,44,.13); }
+.beyt-home-redesign .clarity-intent-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 2px 10px; }
+.beyt-home-redesign .clarity-intent-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f0eee7; }
+.beyt-home-redesign .clarity-intent-tabs button { min-width: 82px; height: 34px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; color: #68776f; font-size: 11px; font-weight: 700; }
+.beyt-home-redesign .clarity-intent-tabs button.is-active { background: #29493e; color: #fffaf0; box-shadow: 0 2px 6px rgba(35,68,61,.16); }
+.beyt-home-redesign .clarity-intent-tabs button:focus-visible, .beyt-home-redesign .clarity-location-row button:focus-visible, .beyt-home-redesign .clarity-quick-filter select:focus-visible, .beyt-home-redesign .clarity-filter-toggle:focus-visible { outline: 2px solid #54756a; outline-offset: 2px; }
+.beyt-home-redesign .clarity-intent-note { color: #718078; font-size: 10px; }
+.beyt-home-redesign .clarity-location-row { min-height: 55px; display: flex; align-items: center; gap: 11px; padding: 5px 6px 5px 16px; border: 1px solid #e4e1d9; border-radius: 999px; background: #fff; color: #839087; box-shadow: 0 2px 5px rgba(35,52,44,.04); }
+.beyt-home-redesign .clarity-location-row:focus-within { border-color: #9eafa4; box-shadow: 0 0 0 3px rgba(41,73,62,.08); }
+.beyt-home-redesign .clarity-location-row > svg { flex: 0 0 auto; }
+.beyt-home-redesign .clarity-location-row input { width: 100%; min-width: 0; height: 39px; border: 0; outline: 0; background: transparent; color: var(--ink); font: 500 13px var(--app-font-sans); }
+.beyt-home-redesign .clarity-location-row input::placeholder { color: #89958f; font-weight: 400; }
+.beyt-home-redesign .clarity-search-submit { min-height: 42px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 0; border-radius: 999px; background: #29493e; color: #fffaf0; font: 700 11px var(--app-font-sans); white-space: nowrap; }
+.beyt-home-redesign .clarity-search-submit:hover { background: #3c6253; }
+.beyt-home-redesign .clarity-search-filters { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin-top: 11px; }
+.beyt-home-redesign .clarity-quick-filter { position: relative; min-width: 0; min-height: 48px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 28px 6px 12px; border: 1px solid #e6e3dc; border-radius: 999px; background: #fffefa; }
+.beyt-home-redesign .clarity-quick-filter > span { color: #818d85; font-size: 8px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.beyt-home-redesign .clarity-quick-filter select { width: 100%; min-width: 0; height: 18px; padding: 0; appearance: none; border: 0; outline: 0; background: transparent; color: #40584e; font: 600 10px var(--app-font-sans); cursor: pointer; }
+.beyt-home-redesign .clarity-quick-filter > svg { position: absolute; top: 50%; right: 11px; color: #718078; transform: translateY(-50%); pointer-events: none; }
+.beyt-home-redesign .clarity-residential-tag { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid #bdc9c0; border-radius: 999px; background: #f5f6f0; color: #40584e; font-size: 10px; font-weight: 700; }
+.beyt-home-redesign .clarity-filter-toggle { border-color: #29493e; background: #29493e; color: #f8f3e8; }
+.beyt-home-redesign .clarity-filter-toggle:hover, .beyt-home-redesign .clarity-filter-toggle.is-open { border-color: #3c6253; background: #3c6253; color: #fffaf0; }
+.beyt-home-redesign .clarity-search-filters .clarity-filter-toggle { min-width: 0; min-height: 48px; justify-content: center; gap: 6px; padding: 0 10px; border-radius: 999px; font-size: 10px; }
+.beyt-home-redesign .clarity-search-filters .clarity-filter-toggle .clarity-filter-count { background: #fffaf0; color: #29493e; }
+.beyt-home-redesign .clarity-buyer-guidance { margin: 11px 2px 2px; padding: 9px 11px; border-left: 2px solid var(--clay); background: #f6f4ed; color: #6c7a72; font-size: 10px; line-height: 1.55; }
+.beyt-home-redesign .clarity-buyer-state { margin-top: 18px; border-style: solid; border-color: #e6e2d8; background: #fffefa; }
+.beyt-home-redesign .clarity-buyer-state .primary-button { margin-top: 8px; }
+.beyt-home-redesign .clarity-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 12px; }
+.beyt-home-redesign .clarity-results { padding-top: 47px; }
+.beyt-home-redesign .section-head h2 { font: 500 clamp(26px, 3.3vw, 38px)/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.045em; }
+.beyt-home-redesign .clarity-sample-notice { padding: 9px 12px; border-left: 2px solid var(--clay); background: #f1eee4; }
+@keyframes cairoSearchArrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .beyt-home-redesign .clarity-home-hero {
+    min-height: 390px;
+    margin: 12px 0 0;
+    padding: 42px 23px 67px;
+    align-items: center;
+    border-radius: 4px;
+    background-position: 59% center;
+  }
+  .beyt-home-redesign .clarity-home-hero::before { background: linear-gradient(90deg, rgba(25,48,41,.87), rgba(32,53,45,.39)), linear-gradient(0deg, rgba(25,43,36,.58), transparent 58%); }
+  .beyt-home-redesign .clarity-home-hero h1 { max-width: 340px; margin: 12px 0 11px; font-size: clamp(43px, 12vw, 55px); line-height: .99; }
+  .beyt-home-redesign .clarity-home-hero p { max-width: 325px; font-size: 12px; line-height: 1.65; }
+  .beyt-home-redesign .clarity-search-panel { margin-top: -35px; padding: 8px; }
+  .beyt-home-redesign .clarity-intent-row { margin: 0 2px 8px; }
+  .beyt-home-redesign .clarity-intent-tabs button { min-width: 72px; height: 32px; }
+  .beyt-home-redesign .clarity-location-row { min-height: 51px; gap: 8px; padding-left: 12px; border-radius: 15px; }
+  .beyt-home-redesign .clarity-location-row input { font-size: 11px; }
+  .beyt-home-redesign .clarity-search-submit { min-height: 38px; gap: 5px; padding: 0 11px; font-size: 9px; }
+  .beyt-home-redesign .clarity-search-submit svg { width: 13px; }
+  .beyt-home-redesign .clarity-search-filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin-top: 8px; }
+  .beyt-home-redesign .clarity-quick-filter, .beyt-home-redesign .clarity-search-filters .clarity-filter-toggle, .beyt-home-redesign .clarity-residential-tag { min-height: 44px; border-radius: 9px; }
+  .beyt-home-redesign .clarity-residential-tag { grid-column: 1 / -1; min-height: 34px; }
+  .beyt-home-redesign .clarity-intent-note { max-width: 145px; text-align: right; line-height: 1.4; }
+  .beyt-home-redesign .clarity-buyer-guidance { font-size: 9px; }
+  .beyt-home-redesign .clarity-results { padding-top: 31px; }
+  .beyt-home-redesign .section-head h2 { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beyt-home-redesign *, .beyt-home-redesign *::before, .beyt-home-redesign *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

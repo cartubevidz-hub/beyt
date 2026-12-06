@@ -1,0 +1,30 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "VfPpykZII7kh1lYQArldx"
+uri = "file://attached_assets/generated_images/beyt-cairo-preview.jpg"
+type = "image"
+title = "Beyt Cairo Preview Image"
+description = "A warm Cairo-at-sunset hero image created for the Beyt homes app preview."
+logical_id = "81366504-c003-4043-a459-fde2f8919bba"
+content_hash = "sha256:732cdb62b6fcc7d6bcb2f4125f6023b4a180916b0ba4067683bf0fe1d891033c"
+size = 120693
+mtime_ms = 1791220534299
+storage_uri = "gcs://replit-rams-assets-archer/rams/assets/repl:aae423fc-feb5-4b5a-8828-a97385f44f25/81366504-c003-4043-a459-fde2f8919bba/2fc3280c-7dec-42db-b01a-5c32e3b84808"
+storage_version_token = "1791220602293815"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "vivMy_niNBoZ4Chg5n8s3"
+uri = "file://attached_assets/generated_images/beyt-wordmark.png"
+type = "image"
+title = "Beyt Original Wordmark"
+description = "Transparent PNG matching the app’s original Georgia-style serif wordmark in Beyt forest green, without the added accent."
+logical_id = "790eb134-4001-4d62-ab76-f2fc4fcfc775"
+content_hash = "sha256:22f8e8e620976506eae39dbc8c1586e1fec945e07ac2d58264e42e6bbbaf091f"
+size = 94334
+mtime_ms = 1791629939392
+storage_uri = "gcs://replit-rams-assets-archer/rams/assets/repl:aae423fc-feb5-4b5a-8828-a97385f44f25/790eb134-4001-4d62-ab76-f2fc4fcfc775/c6d3f690-3260-489d-9714-da1f992176f0"
+storage_version_token = "1791629952438514"
+content_type = "image/png"

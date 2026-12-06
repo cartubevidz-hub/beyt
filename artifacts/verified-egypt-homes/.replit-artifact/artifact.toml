@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Verified Egypt Homes"
+description = "A calm, trustworthy home-finding app for international renters and property investors in Egypt. Explore verified homes with all-in costs upfront, compare neighbourhoods, and request a video tour."
+version = "1.0.0"
+id = "artifacts/verified-egypt-homes"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22174
+
+[services.development]
+run = "pnpm --filter @workspace/verified-egypt-homes run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/verified-egypt-homes", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/verified-egypt-homes/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22174"
+BASE_PATH = "/"

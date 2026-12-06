@@ -1,0 +1,380 @@
+.inline-map-variant {
+  --app-font-serif: Georgia, 'Times New Roman', serif;
+}
+
+.inline-map-variant .home-neighborhood-head .home-map-link {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid #dce6dd;
+  border-radius: 999px;
+  background: #f9fbf8;
+  color: #365f4e;
+  font-size: 11px;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.inline-map-variant .home-neighborhood-head .home-map-link:hover,
+.inline-map-variant .home-neighborhood-head .home-map-link[aria-expanded='true'] {
+  border-color: #bdcfc1;
+  background: #edf3ed;
+}
+
+.inline-map-variant .home-neighborhood-head .home-map-link[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+
+.inline-map-variant .inline-map-discovery {
+  margin-top: 12px;
+  padding: 14px;
+  border-color: #dfe8e0;
+  background: #f8faf7;
+}
+
+.inline-map-variant .inline-map-discovery.is-open:not([hidden]) {
+  animation: inline-map-enter 220ms ease-out both;
+}
+
+.inline-map-variant .inline-map-discovery[hidden] {
+  display: none;
+}
+
+.inline-map-variant .inline-map-context {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.inline-map-variant .inline-map-context h3 {
+  margin: 4px 0 0;
+  color: #30483d;
+  font: 500 18px/1.2 var(--app-font-serif);
+  letter-spacing: -.025em;
+}
+
+.inline-map-variant .map-accuracy-note {
+  max-width: 390px;
+  margin: 0;
+  padding: 9px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid #e5e8dc;
+  border-radius: 8px;
+  background: #f1f2e9;
+  color: #68776a;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.inline-map-variant .map-accuracy-note > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #718676;
+}
+
+.inline-map-variant .map-accuracy-note strong {
+  color: #40594a;
+  font-weight: 700;
+}
+
+.inline-map-variant .discovery-layout {
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  gap: 12px;
+  margin-top: 0;
+}
+
+.inline-map-variant .illustrative-map {
+  height: 360px;
+}
+
+.inline-map-variant .map-canvas {
+  height: calc(100% - 42px);
+}
+
+.inline-map-variant .matching-panel {
+  max-height: 360px;
+}
+
+.inline-map-variant .matching-row {
+  min-height: 95px;
+  grid-template-columns: 82px minmax(0, 1fr) 14px;
+  gap: 10px;
+  padding: 8px 11px;
+}
+
+.inline-map-variant .matching-row > img {
+  width: 82px;
+  height: 76px;
+}
+
+.inline-map-variant .matching-row-copy > strong {
+  font-size: 14px;
+}
+
+.inline-map-variant .matching-area {
+  font-size: 10px;
+}
+
+.inline-map-variant .matching-facts,
+.inline-map-variant .matching-availability {
+  font-size: 10px;
+}
+
+.inline-map-variant .matching-cost {
+  font-size: 13px;
+}
+
+.inline-map-variant .matching-cost small {
+  font-size: 9px;
+}
+
+.inline-map-variant .matching-footnote {
+  font-size: 10px;
+}
+
+.inline-map-variant .card-location {
+  font-size: 11px;
+}
+
+.inline-map-variant .card-title-link {
+  font-size: 16px;
+}
+
+.inline-map-variant .card-specs {
+  font-size: 11px;
+}
+
+.inline-map-variant .card-availability {
+  font-size: 10px;
+}
+
+.inline-map-variant .cost-row strong {
+  font-size: 18px;
+}
+
+.inline-map-variant .cost-row span {
+  font-size: 10px;
+}
+
+.inline-map-variant .home-feed-meta,
+.inline-map-variant .home-preview-disclosure {
+  font-size: 10px;
+}
+
+.inline-map-variant .card-location svg,
+.inline-map-variant .card-availability svg {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes inline-map-enter {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .inline-map-variant .discovery-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inline-map-variant .illustrative-map {
+    height: 350px;
+  }
+
+  .inline-map-variant .matching-panel {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 650px) {
+  .inline-map-variant .home-neighborhood-head {
+    margin-bottom: 9px;
+  }
+
+  .inline-map-variant .home-neighborhood-head .home-map-link {
+    min-height: 38px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .inline-map-variant .neighborhood-chips {
+    gap: 7px;
+  }
+
+  .inline-map-variant .neighborhood-chip {
+    min-height: 40px;
+    padding: 5px 11px;
+  }
+
+  .inline-map-variant .neighborhood-chip strong {
+    font-size: 11px;
+  }
+
+  .inline-map-variant .neighborhood-chip small {
+    font-size: 10px;
+  }
+
+  .inline-map-variant .inline-map-discovery {
+    margin-top: 10px;
+    padding: 11px;
+  }
+
+  .inline-map-variant .inline-map-context {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 8px;
+  }
+
+  .inline-map-variant .inline-map-context h3 {
+    font-size: 17px;
+  }
+
+  .inline-map-variant .map-accuracy-note {
+    width: 100%;
+    max-width: none;
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .inline-map-variant .mobile-discovery-tabs {
+    margin: 9px 0;
+  }
+
+  .inline-map-variant .mobile-discovery-tabs button {
+    min-height: 40px;
+    font-size: 11px;
+  }
+
+  .inline-map-variant .illustrative-map {
+    height: auto;
+  }
+
+  .inline-map-variant .map-canvas {
+    height: 265px;
+    min-height: 265px;
+  }
+
+  .inline-map-variant .map-topline {
+    height: 38px;
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+
+  .inline-map-variant .map-area-label {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .inline-map-variant .map-price-marker {
+    max-width: 145px;
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .inline-map-variant .map-preview {
+    min-height: 112px;
+    grid-template-columns: 92px minmax(0, 1fr);
+    margin: 8px;
+  }
+
+  .inline-map-variant .map-preview-image-link {
+    min-height: 112px;
+  }
+
+  .inline-map-variant .map-preview-title {
+    font-size: 14px;
+  }
+
+  .inline-map-variant .map-preview-facts,
+  .inline-map-variant .map-preview-availability {
+    font-size: 10px;
+  }
+
+  .inline-map-variant .map-preview-price strong {
+    font-size: 15px;
+  }
+
+  .inline-map-variant .matching-panel {
+    min-height: 0;
+    max-height: 290px;
+  }
+
+  .inline-map-variant .matching-panel-heading {
+    padding: 11px 12px;
+  }
+
+  .inline-map-variant .matching-panel-heading h3 {
+    font-size: 17px;
+  }
+
+  .inline-map-variant .matching-row {
+    min-height: 104px;
+    grid-template-columns: 82px minmax(0, 1fr) 14px;
+    padding: 8px;
+  }
+
+  .inline-map-variant .matching-row > img {
+    width: 82px;
+    height: 84px;
+  }
+
+  .inline-map-variant .matching-row-copy > strong {
+    font-size: 14px;
+  }
+
+  .inline-map-variant .matching-area,
+  .inline-map-variant .matching-facts,
+  .inline-map-variant .matching-availability {
+    font-size: 10px;
+  }
+
+  .inline-map-variant .matching-cost {
+    font-size: 13px;
+  }
+
+  .inline-map-variant .card-location {
+    font-size: 12px;
+  }
+
+  .inline-map-variant .card-title-link {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .inline-map-variant .card-specs {
+    gap: 10px;
+    padding-bottom: 9px;
+    font-size: 11px;
+  }
+
+  .inline-map-variant .card-availability {
+    margin-top: 9px;
+    font-size: 10px;
+  }
+
+  .inline-map-variant .cost-row strong {
+    font-size: 18px;
+  }
+
+  .inline-map-variant .cost-row span {
+    font-size: 10px;
+  }
+
+  .inline-map-variant .home-feed-meta,
+  .inline-map-variant .home-preview-disclosure {
+    font-size: 10px;
+  }
+
+  .inline-map-variant .sample-pill {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inline-map-variant .inline-map-discovery {
+    animation: none;
+  }
+}

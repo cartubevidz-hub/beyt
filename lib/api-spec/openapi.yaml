@@ -1,0 +1,589 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: Auth
+    description: Password-based admin authentication and session endpoints.
+  - name: Storage
+    description: Broker-uploaded media and object serving endpoints.
+  - name: Listings
+    description: Public rental listings and broker listing management.
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /auth/user:
+    get:
+      tags: [Auth]
+      operationId: getCurrentAuthUser
+      summary: Get the currently authenticated user
+      parameters:
+        - $ref: "#/components/parameters/AuthorizationSessionHeader"
+        - $ref: "#/components/parameters/SessionCookie"
+      responses:
+        "200":
+          description: Auth status resolved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUserEnvelope"
+  /auth/login:
+    post:
+      tags: [Auth]
+      operationId: loginAdmin
+      summary: Sign in to the broker workspace with its admin password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminPasswordLoginRequest"
+      responses:
+        "200":
+          description: Admin session established.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUserEnvelope"
+        "400":
+          description: Password field is missing or invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Password did not match.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: Too many password attempts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          description: Admin password is not configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logoutAdmin
+      summary: Clear the current admin session
+      parameters:
+        - $ref: "#/components/parameters/AuthorizationSessionHeader"
+        - $ref: "#/components/parameters/SessionCookie"
+      responses:
+        "200":
+          description: Admin session cleared.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogoutSuccess"
+  /storage/uploads/request-url:
+    post:
+      tags: [Storage]
+      operationId: requestUploadUrl
+      summary: Request an authenticated presigned URL for media upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadUrlRequest"
+      responses:
+        "200":
+          description: Presigned upload URL generated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadUrlResponse"
+        "400":
+          description: Missing or invalid required fields.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /storage/uploads/complete:
+    post:
+      tags: [Storage]
+      operationId: completeMediaUpload
+      summary: Verify an uploaded media object and assign its private owner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadCompleteRequest"
+      responses:
+        "200":
+          description: Upload verified and ready to attach to a listing.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadCompleteResponse"
+        "400":
+          description: Invalid or unsupported upload.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /storage/objects/{objectPath}:
+    get:
+      tags: [Storage]
+      operationId: getStorageObject
+      summary: Serve private broker media or media attached to a published listing
+      parameters:
+        - name: objectPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Object content streamed with its stored content type.
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "206":
+          description: Requested range of media content.
+        "403":
+          description: Object is not available to this visitor.
+        "404":
+          description: Object not found.
+  /listings:
+    get:
+      tags: [Listings]
+      operationId: listPublishedListings
+      summary: List currently published rental listings
+      responses:
+        "200":
+          description: Published listings only.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RentalListing"
+  /admin/listings:
+    get:
+      tags: [Listings]
+      operationId: listBrokerListings
+      summary: List drafts, published and paused listings for the broker
+      parameters:
+        - $ref: "#/components/parameters/AuthorizationSessionHeader"
+        - $ref: "#/components/parameters/SessionCookie"
+      responses:
+        "200":
+          description: Broker-owned listings.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ManagedRentalListing"
+        "401":
+          description: Authentication required.
+        "403":
+          description: Broker access required.
+    put:
+      tags: [Listings]
+      operationId: saveBrokerListing
+      summary: Create or update a broker rental listing
+      parameters:
+        - $ref: "#/components/parameters/AuthorizationSessionHeader"
+        - $ref: "#/components/parameters/SessionCookie"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveRentalListingRequest"
+      responses:
+        "200":
+          description: Listing saved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedRentalListing"
+        "400":
+          description: Invalid listing details.
+        "401":
+          description: Authentication required.
+        "403":
+          description: Broker access required.
+  /admin/listings/{listingId}:
+    delete:
+      tags: [Listings]
+      operationId: deleteBrokerListing
+      summary: Delete one broker-owned listing
+      parameters:
+        - $ref: "#/components/parameters/AuthorizationSessionHeader"
+        - $ref: "#/components/parameters/SessionCookie"
+        - name: listingId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Listing deleted.
+        "401":
+          description: Authentication required.
+        "403":
+          description: Broker access required.
+        "404":
+          description: Listing not found.
+  /telegram/webhook:
+    post:
+      tags: [Telegram]
+      operationId: receiveTelegramUpdate
+      summary: Receive a Telegram Bot API update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TelegramWebhookUpdate"
+      responses:
+        "200":
+          description: Update accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelegramWebhookAck"
+        "401":
+          description: Invalid webhook secret.
+  /admin/telegram/setup:
+    post:
+      tags: [Telegram]
+      operationId: setupTelegramWebhook
+      summary: Connect the configured Telegram bot
+      parameters:
+        - $ref: "#/components/parameters/AuthorizationSessionHeader"
+        - $ref: "#/components/parameters/SessionCookie"
+      responses:
+        "200":
+          description: Telegram webhook is configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelegramWebhookSetupResponse"
+        "401":
+          description: Authentication required.
+        "403":
+          description: Broker access required.
+components:
+  parameters:
+    AuthorizationSessionHeader:
+      name: Authorization
+      in: header
+      required: false
+      schema:
+        type: string
+    SessionCookie:
+      name: sid
+      in: cookie
+      required: false
+      schema:
+        type: string
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    AuthUser:
+      type: object
+      required: [id, email, firstName, lastName, profileImageUrl]
+      properties:
+        id:
+          type: string
+        email:
+          type: [string, "null"]
+          format: email
+        firstName:
+          type: [string, "null"]
+        lastName:
+          type: [string, "null"]
+        profileImageUrl:
+          type: [string, "null"]
+    AuthUserEnvelope:
+      type: object
+      required: [user]
+      properties:
+        user:
+          oneOf:
+            - $ref: "#/components/schemas/AuthUser"
+            - type: "null"
+    AdminPasswordLoginRequest:
+      type: object
+      required: [password]
+      properties:
+        password:
+          type: string
+          minLength: 1
+          maxLength: 1024
+    LogoutSuccess:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+          const: true
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        size:
+          type: integer
+          minimum: 1
+          maximum: 52428800
+        contentType:
+          type: string
+          minLength: 1
+          maxLength: 100
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+          format: uri
+        objectPath:
+          type: string
+        metadata:
+          $ref: "#/components/schemas/UploadUrlRequest"
+    UploadCompleteRequest:
+      type: object
+      required: [objectPath]
+      properties:
+        objectPath:
+          type: string
+    UploadCompleteResponse:
+      type: object
+      required: [objectPath]
+      properties:
+        objectPath:
+          type: string
+    TelegramWebhookUpdate:
+      type: object
+      required: [update_id]
+      additionalProperties: true
+      properties:
+        update_id:
+          type: integer
+        message:
+          $ref: "#/components/schemas/TelegramMessage"
+        channel_post:
+          $ref: "#/components/schemas/TelegramMessage"
+    TelegramMessage:
+      type: object
+      required: [message_id, chat]
+      additionalProperties: true
+      properties:
+        message_id:
+          type: integer
+        chat:
+          $ref: "#/components/schemas/TelegramChat"
+        date:
+          type: integer
+        text:
+          type: string
+        caption:
+          type: string
+        media_group_id:
+          type: string
+        from:
+          type: object
+          additionalProperties: true
+          properties:
+            id:
+              type: integer
+        forward_origin:
+          type: object
+          additionalProperties: true
+          properties:
+            type:
+              type: string
+            chat:
+              $ref: "#/components/schemas/TelegramChat"
+            message_id:
+              type: integer
+        forward_from_chat:
+          $ref: "#/components/schemas/TelegramChat"
+        forward_from_message_id:
+          type: integer
+        photo:
+          type: array
+          items:
+            $ref: "#/components/schemas/TelegramFile"
+        video:
+          $ref: "#/components/schemas/TelegramFile"
+    TelegramChat:
+      type: object
+      required: [id]
+      additionalProperties: true
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        username:
+          type: string
+        title:
+          type: string
+    TelegramFile:
+      type: object
+      required: [file_id]
+      additionalProperties: true
+      properties:
+        file_id:
+          type: string
+        file_unique_id:
+          type: string
+        file_size:
+          type: integer
+        mime_type:
+          type: string
+        file_name:
+          type: string
+        width:
+          type: integer
+        height:
+          type: integer
+        thumbnail:
+          $ref: "#/components/schemas/TelegramFile"
+        thumb:
+          $ref: "#/components/schemas/TelegramFile"
+    TelegramWebhookAck:
+      type: object
+      required: [ok]
+      properties:
+        ok:
+          type: boolean
+    TelegramWebhookSetupResponse:
+      type: object
+      required: [username, webhookUrl]
+      properties:
+        username:
+          type: string
+        webhookUrl:
+          type: string
+          format: uri
+    RentalListing:
+      type: object
+      required: [id, title, area, neighborhood, monthlyRent, monthlyFees, utilitiesEstimate, bedrooms, bathrooms, sqm, furnished, shortTerm, internetIncluded, sampleOnly, images, summary, rules]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        area: { type: string }
+        neighborhood: { type: string }
+        monthlyRent: { type: number }
+        monthlyFees: { type: number }
+        utilitiesEstimate: { type: number }
+        brokerFee: { type: string }
+        bedrooms: { type: integer }
+        bathrooms: { type: integer }
+        sqm: { type: number }
+        floor: { type: integer }
+        furnished: { type: boolean }
+        shortTerm: { type: boolean }
+        internetIncluded: { type: boolean }
+        airConditioning: { type: boolean }
+        elevator: { type: boolean }
+        videoId: { type: string }
+        videoCover: { type: string }
+        sampleOnly: { type: boolean }
+        images:
+          type: array
+          maxItems: 12
+          items: { type: string }
+        summary: { type: string }
+        rules:
+          type: array
+          items: { type: string }
+        availableFrom:
+          type: string
+          format: date
+        verifiedAt: { type: string }
+        sourceUrl:
+          type: string
+          format: uri
+        telegramSourceMessageIds:
+          type: array
+          items:
+            type: integer
+        telegramMediaUniqueIds:
+          type: array
+          items:
+            type: string
+    ManagedRentalListing:
+      type: object
+      required: [listing, status, updatedAt]
+      properties:
+        listing:
+          $ref: "#/components/schemas/RentalListing"
+        status:
+          type: string
+          enum: [draft, published, paused]
+        updatedAt:
+          type: string
+          format: date-time
+    SaveRentalListingRequest:
+      type: object
+      required: [listing, status]
+      properties:
+        listing:
+          $ref: "#/components/schemas/RentalListing"
+        status:
+          type: string
+          enum: [draft, published, paused]
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

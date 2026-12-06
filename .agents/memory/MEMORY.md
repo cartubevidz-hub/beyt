@@ -1,0 +1,3 @@
+- [Property audience and scope](property-audience.md) — Egypt-wide residential rentals, sales and investors, not room-by-room or short-stay accommodation.
+- [Beyt Telegram handoff](telegram-handoff.md) — Muhammad and a business partner manage listing imports; renters review property enquiries before sending.
+- [Beyt admin access](admin-login.md) — keep admin sign-in password-only; the operator rejected Replit-based login and MFA.
